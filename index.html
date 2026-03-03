@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Clinica Odonto Ricardo</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--bg: #f5f7fb;
+			--card: #ffffff;
+			--primary: #1f6feb;
+			--primary-strong: #1758b8;
+			--text: #1d2433;
+			--muted: #5f6b7a;
+			--danger: #d1242f;
+			--ok: #1a7f37;
+			--border: #d8dee9;
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			margin: 0;
+			font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+			background: radial-gradient(circle at top left, #eef4ff 0%, var(--bg) 42%);
+			color: var(--text);
+			line-height: 1.45;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 24px;
+		}
+
+		h1, h2 { margin: 0 0 12px; }
+		h1 { font-size: 1.6rem; }
+		h2 { font-size: 1.2rem; }
+
+		.header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin-bottom: 18px;
+		}
+
+		.subtitle {
+			color: var(--muted);
+			margin: 0;
+			font-size: .95rem;
+		}
+
+		.tabs {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+			gap: 8px;
+			margin-bottom: 20px;
+		}
+
+		.tab-btn {
+			border: 1px solid var(--border);
+			background: #fff;
+			color: var(--text);
+			padding: 10px 12px;
+			border-radius: 10px;
+			cursor: pointer;
+			font-weight: 600;
+		}
+
+		.tab-btn.active {
+			background: var(--primary);
+			color: #fff;
+			border-color: var(--primary);
+		}
+
+		.card {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 16px;
+			margin-bottom: 16px;
+			box-shadow: 0 8px 20px rgba(29, 36, 51, .05);
+		}
+
+		.grid {
+			display: grid;
+			gap: 14px;
+		}
+
+		.grid.cols-2 {
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		}
+
+		.grid.cols-4 {
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		}
+
+		.field {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		label {
+			color: var(--muted);
+			font-size: .9rem;
+			font-weight: 600;
+		}
+
+		input, select, textarea, button {
+			font: inherit;
+		}
+
+		input, select, textarea {
+			padding: 10px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: #fff;
+			color: var(--text);
+			transition: border-color .18s ease, box-shadow .18s ease;
+		}
+
+		input:focus, select:focus, textarea:focus {
+			outline: none;
+			border-color: #9ebdf5;
+			box-shadow: 0 0 0 3px rgba(31, 111, 235, .12);
+		}
+
+		textarea { min-height: 80px; resize: vertical; }
+
+		.actions {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin-top: 8px;
+		}
+
+		button.primary {
+			background: var(--primary);
+			color: #fff;
+			border: 0;
+			padding: 10px 14px;
+			border-radius: 10px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+		}
+
+		button.primary:hover {
+			background: var(--primary-strong);
+			transform: translateY(-1px);
+			box-shadow: 0 8px 14px rgba(23, 88, 184, .22);
+		}
+
+		button.ghost {
+			background: #fff;
+			border: 1px solid var(--border);
+			color: var(--text);
+			border-radius: 10px;
+			padding: 10px 14px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: border-color .15s ease, background .15s ease;
+		}
+
+		button.ghost:hover {
+			border-color: #b6c6e3;
+			background: #f8fbff;
+		}
+
+		button.danger {
+			background: #fff;
+			color: var(--danger);
+			border: 1px solid #f0bcc0;
+			border-radius: 8px;
+			padding: 6px 10px;
+			cursor: pointer;
+			font-size: .85rem;
+			font-weight: 600;
+		}
+
+		.table-wrapper {
+			overflow: auto;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: #fff;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			min-width: 780px;
+			background: #fff;
+		}
+
+		th, td {
+			padding: 10px;
+			text-align: left;
+			border-bottom: 1px solid var(--border);
+			font-size: .9rem;
+			vertical-align: top;
+		}
+
+		th {
+			font-size: .82rem;
+			color: var(--muted);
+			text-transform: uppercase;
+			letter-spacing: .04em;
+			background: #f5f8ff;
+		}
+
+		tbody tr:hover {
+			background: #fbfdff;
+		}
+
+		.badge {
+			display: inline-block;
+			font-size: .78rem;
+			border-radius: 999px;
+			padding: 4px 8px;
+			font-weight: 700;
+		}
+
+		.badge.ok { background: #e8f7ec; color: var(--ok); }
+		.badge.warn { background: #fff4d6; color: #8a5a00; }
+		.badge.info { background: #e7f0ff; color: #0b4fc2; }
+
+		.kpi { font-size: 1.7rem; font-weight: 700; }
+		.kpi-label { color: var(--muted); font-size: .9rem; }
+
+		.hidden { display: none; }
+
+		.msg {
+			margin: 0 0 12px;
+			border-radius: 10px;
+			padding: 10px;
+			font-size: .9rem;
+			border: 1px solid transparent;
+		}
+
+		.msg.error { background: #fff1f2; color: #8f1d22; border-color: #f7c0c5; }
+		.msg.success { background: #edfdf2; color: #15642f; border-color: #bce7c8; }
+
+		.user-area {
+			display: flex;
+			gap: 8px;
+			align-items: center;
+		}
+
+		.user-pill {
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			padding: 8px 12px;
+			font-size: .85rem;
+			color: var(--muted);
+			font-weight: 600;
+		}
+	</style>
+</head>
+<body>
+	<main class="container">
+		<header class="header">
+			<div>
+				<h1>Sistema Monolítico - Clínica Odontológica</h1>
+				<p id="subtitle" class="subtitle">Gestão de pacientes, dentistas, procedimentos, agenda e financeiro em uma única aplicação.</p>
+			</div>
+			<div class="user-area">
+				<span id="userInfo" class="user-pill hidden"></span>
+				<button id="btnSeed" class="ghost">Carregar dados de exemplo</button>
+				<button id="btnLogout" class="ghost hidden">Sair</button>
+			</div>
+		</header>
+
+		<nav class="tabs" id="tabs"></nav>
+		<section id="feedback"></section>
+		<section id="app"></section>
+	</main>
+
+	<script>
+		const STORAGE_KEY = 'odontocare_monolito_v1';
+
+		const initialState = {
+			patients: [],
+			dentists: [],
+			procedures: [],
+			appointments: [],
+			payments: [],
+			records: [],
+			users: [],
+			session: {
+				userId: null
+			}
+		};
+
+		const tabs = [
+			{ key: 'dashboard', label: 'Dashboard' },
+			{ key: 'patients', label: 'Pacientes' },
+			{ key: 'dentists', label: 'Dentistas' },
+			{ key: 'procedures', label: 'Procedimentos' },
+			{ key: 'appointments', label: 'Agendamentos' },
+			{ key: 'payments', label: 'Financeiro' },
+			{ key: 'records', label: 'Prontuários' }
+		];
+
+		let activeTab = 'dashboard';
+		let state = loadState();
+
+		function uid(prefix) {
+			return `${prefix}_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+		}
+
+		function loadState() {
+			const raw = localStorage.getItem(STORAGE_KEY);
+			if (!raw) return structuredClone(initialState);
+			try {
+				const parsed = JSON.parse(raw);
+				return {
+					...structuredClone(initialState),
+					...parsed
+				};
+			} catch {
+				return structuredClone(initialState);
+			}
+		}
+
+		function saveState() {
+			localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+		}
+
+		function currentUser() {
+			if (!state.session?.userId) return null;
+			return state.users.find(u => u.id === state.session.userId) || null;
+		}
+
+		function hasAccess(tabKey) {
+			const user = currentUser();
+			if (!user) return false;
+
+			const roleTabs = {
+				Administrador: ['dashboard', 'patients', 'dentists', 'procedures', 'appointments', 'payments', 'records'],
+				Dentista: ['dashboard', 'patients', 'procedures', 'appointments', 'payments', 'records'],
+				Secretaria: ['dashboard', 'patients', 'appointments', 'payments']
+			};
+
+			return (roleTabs[user.role] || []).includes(tabKey);
+		}
+
+		function money(value) {
+			return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+		}
+
+		function dateBR(dateStr) {
+			if (!dateStr) return '-';
+			const date = new Date(`${dateStr}T00:00:00`);
+			return date.toLocaleDateString('pt-BR');
+		}
+
+		function showMessage(type, text) {
+			const feedback = document.getElementById('feedback');
+			feedback.innerHTML = `<p class="msg ${type}">${text}</p>`;
+			setTimeout(() => {
+				feedback.innerHTML = '';
+			}, 3500);
+		}
+
+		function renderTabs() {
+			const user = currentUser();
+			const tabsEl = document.getElementById('tabs');
+			if (!user) {
+				tabsEl.innerHTML = '';
+				return;
+			}
+
+			const visibleTabs = tabs.filter(tab => hasAccess(tab.key));
+			if (!visibleTabs.find(t => t.key === activeTab)) {
+				activeTab = 'dashboard';
+			}
+
+			tabsEl.innerHTML = tabs
+				.filter(tab => hasAccess(tab.key))
+				.map(tab => `<button class="tab-btn ${tab.key === activeTab ? 'active' : ''}" data-tab="${tab.key}">${tab.label}</button>`)
+				.join('');
+
+			tabsEl.querySelectorAll('button').forEach(btn => {
+				btn.addEventListener('click', () => {
+					activeTab = btn.dataset.tab;
+					render();
+				});
+			});
+		}
+
+		function removeItem(collection, id) {
+			state[collection] = state[collection].filter(item => item.id !== id);
+			saveState();
+			render();
+		}
+
+		function byId(collection, id) {
+			return state[collection].find(item => item.id === id);
+		}
+
+		function dashboardView() {
+			const totalPatients = state.patients.length;
+			const totalDentists = state.dentists.length;
+			const openAppointments = state.appointments.filter(a => a.status === 'Agendado').length;
+			const paidTotal = state.payments
+				.filter(p => p.status === 'Pago')
+				.reduce((sum, p) => sum + Number(p.value || 0), 0);
+			const pendingTotal = state.payments
+				.filter(p => p.status === 'Pendente')
+				.reduce((sum, p) => sum + Number(p.value || 0), 0);
+
+			const currentMonth = new Date().getMonth();
+			const currentYear = new Date().getFullYear();
+			const attendedInMonth = state.appointments.filter(a => {
+				if (a.status !== 'Concluído' || !a.date) return false;
+				const d = new Date(`${a.date}T00:00:00`);
+				return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+			}).length;
+
+			const procCount = {};
+			state.appointments
+				.filter(a => a.status === 'Concluído')
+				.forEach(a => {
+					procCount[a.procedureId] = (procCount[a.procedureId] || 0) + 1;
+				});
+			const mostPerformedId = Object.keys(procCount).sort((a, b) => procCount[b] - procCount[a])[0];
+			const mostPerformed = mostPerformedId ? `${byId('procedures', mostPerformedId)?.name || '-'} (${procCount[mostPerformedId]})` : 'Sem dados';
+
+			const nextFive = [...state.appointments]
+				.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+				.slice(0, 5)
+				.map(a => {
+					const patient = byId('patients', a.patientId)?.name || '-';
+					const dentist = byId('dentists', a.dentistId)?.name || '-';
+					return `<tr>
+						<td>${dateBR(a.date)} ${a.time}</td>
+						<td>${patient}</td>
+						<td>${dentist}</td>
+						<td><span class="badge info">${a.status}</span></td>
+					</tr>`;
+				})
+				.join('') || '<tr><td colspan="4">Sem agendamentos cadastrados.</td></tr>';
+
+			return `
+				<section class="grid cols-4">
+					<article class="card"><div class="kpi">${totalPatients}</div><div class="kpi-label">Pacientes</div></article>
+					<article class="card"><div class="kpi">${totalDentists}</div><div class="kpi-label">Dentistas</div></article>
+					<article class="card"><div class="kpi">${openAppointments}</div><div class="kpi-label">Agendamentos abertos</div></article>
+					<article class="card"><div class="kpi">${money(paidTotal)}</div><div class="kpi-label">Faturamento pago</div></article>
+					<article class="card"><div class="kpi">${money(pendingTotal)}</div><div class="kpi-label">Valor a receber</div></article>
+					<article class="card"><div class="kpi">${attendedInMonth}</div><div class="kpi-label">Atendidos no mês</div></article>
+					<article class="card" style="grid-column: span 2;"><div class="kpi" style="font-size:1.1rem">${mostPerformed}</div><div class="kpi-label">Tratamento mais realizado</div></article>
+				</section>
+
+				<section class="card">
+					<h2>Próximos atendimentos</h2>
+					<div class="table-wrapper">
+						<table>
+							<thead><tr><th>Data/Hora</th><th>Paciente</th><th>Dentista</th><th>Status</th></tr></thead>
+							<tbody>${nextFive}</tbody>
+						</table>
+					</div>
+				</section>
+			`;
+		}
+
+		function patientsView() {
+			const rows = state.patients.map(patient => `
+				<tr>
+					<td>${patient.name}</td>
+					<td>${patient.cpf || '-'}</td>
+					<td>${patient.phone || '-'}</td>
+					<td>${patient.address || '-'}</td>
+					<td>${patient.allergies || '-'}</td>
+					<td>${dateBR(patient.birthDate)}</td>
+					<td><button class="danger" data-remove="patients" data-id="${patient.id}">Excluir</button></td>
+				</tr>
+			`).join('') || '<tr><td colspan="7">Nenhum paciente cadastrado.</td></tr>';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo paciente</h2>
+						<form id="formPatient" class="grid">
+							<div class="field"><label>Nome</label><input name="name" required></div>
+							<div class="field"><label>CPF</label><input name="cpf" placeholder="000.000.000-00"></div>
+							<div class="field"><label>Telefone</label><input name="phone" placeholder="(00) 00000-0000"></div>
+							<div class="field"><label>Endereço</label><input name="address" placeholder="Rua, número, bairro"></div>
+							<div class="field"><label>Alergias</label><input name="allergies" placeholder="Descreva alergias do paciente"></div>
+							<div class="field"><label>Data de nascimento</label><input type="date" name="birthDate"></div>
+							<div class="field"><label>Observações</label><textarea name="notes" placeholder="Alergias, histórico etc."></textarea></div>
+							<div class="actions"><button class="primary" type="submit">Salvar paciente</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Pacientes cadastrados</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Endereço</th><th>Alergias</th><th>Nascimento</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function dentistsView() {
+			const rows = state.dentists.map(dentist => `
+				<tr>
+					<td>${dentist.name}</td>
+					<td>${dentist.cro || '-'}</td>
+					<td>${dentist.specialty || '-'}</td>
+					<td>${dentist.phone || '-'}</td>
+					<td><button class="danger" data-remove="dentists" data-id="${dentist.id}">Excluir</button></td>
+				</tr>
+			`).join('') || '<tr><td colspan="5">Nenhum dentista cadastrado.</td></tr>';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo dentista</h2>
+						<form id="formDentist" class="grid">
+							<div class="field"><label>Nome</label><input name="name" required></div>
+							<div class="field"><label>CRO</label><input name="cro" required></div>
+							<div class="field"><label>Especialidade</label><input name="specialty" placeholder="Ortodontia, Endodontia..."></div>
+							<div class="field"><label>Telefone</label><input name="phone"></div>
+							<div class="actions"><button class="primary" type="submit">Salvar dentista</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Dentistas cadastrados</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Nome</th><th>CRO</th><th>Especialidade</th><th>Telefone</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function proceduresView() {
+			const rows = state.procedures.map(proc => `
+				<tr>
+					<td>${proc.name}</td>
+					<td>${money(proc.price)}</td>
+					<td>${proc.durationMin} min</td>
+					<td>${proc.description || '-'}</td>
+					<td><button class="danger" data-remove="procedures" data-id="${proc.id}">Excluir</button></td>
+				</tr>
+			`).join('') || '<tr><td colspan="5">Nenhum procedimento cadastrado.</td></tr>';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo procedimento</h2>
+						<form id="formProcedure" class="grid">
+							<div class="field"><label>Nome</label><input name="name" required></div>
+							<div class="field"><label>Valor (R$)</label><input type="number" min="0" step="0.01" name="price" required></div>
+							<div class="field"><label>Duração (min)</label><input type="number" min="5" step="5" name="durationMin" required></div>
+							<div class="field"><label>Descrição</label><textarea name="description"></textarea></div>
+							<div class="actions"><button class="primary" type="submit">Salvar procedimento</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Procedimentos cadastrados</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Nome</th><th>Valor</th><th>Duração</th><th>Descrição</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function appointmentsView() {
+			const patientOptions = state.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+			const dentistOptions = state.dentists.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+			const procedureOptions = state.procedures.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+			const rows = state.appointments.map(app => {
+				const patient = byId('patients', app.patientId)?.name || '-';
+				const dentist = byId('dentists', app.dentistId)?.name || '-';
+				const procedure = byId('procedures', app.procedureId)?.name || '-';
+				const badgeClass = app.status === 'Concluído' ? 'ok' : app.status === 'Cancelado' ? 'warn' : 'info';
+
+				return `
+					<tr>
+						<td>${dateBR(app.date)} ${app.time}</td>
+						<td>${patient}</td>
+						<td>${dentist}</td>
+						<td>${procedure}</td>
+						<td><span class="badge ${badgeClass}">${app.status}</span></td>
+						<td>
+							<div class="actions">
+								<button class="ghost" data-status-id="${app.id}" data-status="Concluído">Concluir</button>
+								<button class="ghost" data-status-id="${app.id}" data-status="Cancelado">Cancelar</button>
+								<button class="danger" data-remove="appointments" data-id="${app.id}">Excluir</button>
+							</div>
+						</td>
+					</tr>
+				`;
+			}).join('') || '<tr><td colspan="6">Nenhum agendamento cadastrado.</td></tr>';
+
+			const disabled = (!state.patients.length || !state.dentists.length || !state.procedures.length) ? 'disabled' : '';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo agendamento</h2>
+						${disabled ? '<p class="msg error">Cadastre ao menos 1 paciente, 1 dentista e 1 procedimento antes de agendar.</p>' : ''}
+						<form id="formAppointment" class="grid">
+							<div class="field"><label>Paciente</label><select name="patientId" required ${disabled}><option value="">Selecione...</option>${patientOptions}</select></div>
+							<div class="field"><label>Dentista</label><select name="dentistId" required ${disabled}><option value="">Selecione...</option>${dentistOptions}</select></div>
+							<div class="field"><label>Procedimento</label><select name="procedureId" required ${disabled}><option value="">Selecione...</option>${procedureOptions}</select></div>
+							<div class="grid cols-2">
+								<div class="field"><label>Data</label><input type="date" name="date" required ${disabled}></div>
+								<div class="field"><label>Hora</label><input type="time" name="time" required ${disabled}></div>
+							</div>
+							<div class="actions"><button class="primary" type="submit" ${disabled}>Salvar agendamento</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Agenda clínica</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Data/Hora</th><th>Paciente</th><th>Dentista</th><th>Procedimento</th><th>Status</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function recordsView() {
+			const patientOptions = state.patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+			const rows = state.records.map(rec => {
+				const patient = byId('patients', rec.patientId)?.name || '-';
+				return `
+					<tr>
+						<td>${patient}</td>
+						<td>${dateBR(rec.date)}</td>
+						<td>${rec.history || '-'}</td>
+						<td>${rec.evolution || '-'}</td>
+						<td>${rec.attachments || '-'}</td>
+						<td><button class="danger" data-remove="records" data-id="${rec.id}">Excluir</button></td>
+					</tr>
+				`;
+			}).join('') || '<tr><td colspan="6">Nenhum prontuário registrado.</td></tr>';
+
+			const disabled = !state.patients.length ? 'disabled' : '';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo registro de prontuário</h2>
+						${disabled ? '<p class="msg error">Cadastre ao menos 1 paciente para lançar prontuário.</p>' : ''}
+						<form id="formRecord" class="grid">
+							<div class="field"><label>Paciente</label><select name="patientId" required ${disabled}><option value="">Selecione...</option>${patientOptions}</select></div>
+							<div class="field"><label>Data</label><input type="date" name="date" required ${disabled}></div>
+							<div class="field"><label>Histórico de tratamento</label><textarea name="history" ${disabled}></textarea></div>
+							<div class="field"><label>Evolução clínica</label><textarea name="evolution" ${disabled}></textarea></div>
+							<div class="field"><label>Anexos (URL foto/radiografia)</label><input name="attachments" placeholder="https://..." ${disabled}></div>
+							<div class="actions"><button class="primary" type="submit" ${disabled}>Salvar prontuário</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Registros de prontuário</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Paciente</th><th>Data</th><th>Histórico</th><th>Evolução</th><th>Anexos</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function paymentsView() {
+			const appointmentOptions = state.appointments
+				.map(a => {
+					const patient = byId('patients', a.patientId)?.name || '-';
+					const procedure = byId('procedures', a.procedureId)?.name || '-';
+					return `<option value="${a.id}">${dateBR(a.date)} ${a.time} - ${patient} (${procedure})</option>`;
+				})
+				.join('');
+
+			const rows = state.payments.map(pay => {
+				const appointment = byId('appointments', pay.appointmentId);
+				const patient = appointment ? byId('patients', appointment.patientId)?.name : '-';
+				return `
+					<tr>
+						<td>${patient || '-'}</td>
+						<td>${pay.method}</td>
+						<td>${pay.paymentType || 'À vista'}</td>
+						<td>${pay.installments || 1}x</td>
+						<td>${money(pay.value)}</td>
+						<td>${pay.paidAt ? dateBR(pay.paidAt) : '-'}</td>
+						<td><span class="badge ${pay.status === 'Pago' ? 'ok' : 'warn'}">${pay.status}</span></td>
+						<td><button class="danger" data-remove="payments" data-id="${pay.id}">Excluir</button></td>
+					</tr>
+				`;
+			}).join('') || '<tr><td colspan="8">Nenhum lançamento financeiro cadastrado.</td></tr>';
+
+			const disabled = !state.appointments.length ? 'disabled' : '';
+
+			return `
+				<section class="grid cols-2">
+					<article class="card">
+						<h2>Novo lançamento financeiro</h2>
+						${disabled ? '<p class="msg error">Cadastre um agendamento antes de registrar pagamento.</p>' : ''}
+						<form id="formPayment" class="grid">
+							<div class="field"><label>Agendamento</label><select name="appointmentId" required ${disabled}><option value="">Selecione...</option>${appointmentOptions}</select></div>
+							<div class="grid cols-2">
+								<div class="field"><label>Forma de pagamento</label>
+									<select name="method" required ${disabled}>
+										<option value="">Selecione...</option>
+										<option>Dinheiro</option>
+										<option>Cartão Débito</option>
+										<option>Cartão Crédito</option>
+										<option>Pix</option>
+										<option>Convênio</option>
+									</select>
+								</div>
+								<div class="field"><label>Valor (R$)</label><input type="number" min="0" step="0.01" name="value" required ${disabled}></div>
+							</div>
+							<div class="grid cols-2">
+								<div class="field"><label>Tipo</label>
+									<select name="paymentType" ${disabled}>
+										<option>À vista</option>
+										<option>Parcelado</option>
+									</select>
+								</div>
+								<div class="field"><label>Parcelas</label><input type="number" min="1" step="1" name="installments" value="1" ${disabled}></div>
+							</div>
+							<div class="grid cols-2">
+								<div class="field"><label>Data do pagamento</label><input type="date" name="paidAt" ${disabled}></div>
+								<div class="field"><label>Status</label>
+									<select name="status" required ${disabled}>
+										<option>Pendente</option>
+										<option>Pago</option>
+									</select>
+								</div>
+							</div>
+							<div class="actions"><button class="primary" type="submit" ${disabled}>Salvar lançamento</button></div>
+						</form>
+					</article>
+
+					<article class="card">
+						<h2>Fluxo financeiro</h2>
+						<div class="table-wrapper">
+							<table>
+								<thead><tr><th>Paciente</th><th>Método</th><th>Tipo</th><th>Parcelas</th><th>Valor</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+								<tbody>${rows}</tbody>
+							</table>
+						</div>
+					</article>
+				</section>
+			`;
+		}
+
+		function attachEvents() {
+			const btnLogout = document.getElementById('btnLogout');
+			if (btnLogout) {
+				btnLogout.addEventListener('click', () => {
+					state.session.userId = null;
+					saveState();
+					render();
+					showMessage('success', 'Sessão encerrada com sucesso.');
+				});
+			}
+
+			const formLogin = document.getElementById('formLogin');
+			if (formLogin) {
+				formLogin.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formLogin);
+					const username = data.get('username')?.toString().trim();
+					const password = data.get('password')?.toString().trim();
+					const user = state.users.find(u => u.username === username && u.password === password);
+					if (!user) {
+						showMessage('error', 'Usuário ou senha inválidos.');
+						return;
+					}
+					state.session.userId = user.id;
+					saveState();
+					render();
+					showMessage('success', `Bem-vindo(a), ${user.name}.`);
+				});
+			}
+
+			document.querySelectorAll('[data-remove]').forEach(btn => {
+				btn.addEventListener('click', () => {
+					const collection = btn.dataset.remove;
+					const id = btn.dataset.id;
+					removeItem(collection, id);
+					showMessage('success', 'Registro removido com sucesso.');
+				});
+			});
+
+			document.querySelectorAll('[data-status-id]').forEach(btn => {
+				btn.addEventListener('click', () => {
+					const item = state.appointments.find(a => a.id === btn.dataset.statusId);
+					if (!item) return;
+					item.status = btn.dataset.status;
+					saveState();
+					render();
+					showMessage('success', `Status atualizado para ${item.status}.`);
+				});
+			});
+
+			const formPatient = document.getElementById('formPatient');
+			if (formPatient) {
+				formPatient.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formPatient);
+					state.patients.push({
+						id: uid('pat'),
+						name: data.get('name')?.toString().trim(),
+						cpf: data.get('cpf')?.toString().trim(),
+						phone: data.get('phone')?.toString().trim(),
+						address: data.get('address')?.toString().trim(),
+						allergies: data.get('allergies')?.toString().trim(),
+						birthDate: data.get('birthDate')?.toString(),
+						notes: data.get('notes')?.toString().trim()
+					});
+					saveState();
+					render();
+					showMessage('success', 'Paciente salvo com sucesso.');
+				});
+			}
+
+			const formDentist = document.getElementById('formDentist');
+			if (formDentist) {
+				formDentist.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formDentist);
+					state.dentists.push({
+						id: uid('den'),
+						name: data.get('name')?.toString().trim(),
+						cro: data.get('cro')?.toString().trim(),
+						specialty: data.get('specialty')?.toString().trim(),
+						phone: data.get('phone')?.toString().trim()
+					});
+					saveState();
+					render();
+					showMessage('success', 'Dentista salvo com sucesso.');
+				});
+			}
+
+			const formProcedure = document.getElementById('formProcedure');
+			if (formProcedure) {
+				formProcedure.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formProcedure);
+					state.procedures.push({
+						id: uid('proc'),
+						name: data.get('name')?.toString().trim(),
+						price: Number(data.get('price') || 0),
+						durationMin: Number(data.get('durationMin') || 0),
+						description: data.get('description')?.toString().trim()
+					});
+					saveState();
+					render();
+					showMessage('success', 'Procedimento salvo com sucesso.');
+				});
+			}
+
+			const formAppointment = document.getElementById('formAppointment');
+			if (formAppointment) {
+				formAppointment.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formAppointment);
+					const dentistId = data.get('dentistId')?.toString();
+					const patientId = data.get('patientId')?.toString();
+					const date = data.get('date')?.toString();
+					const time = data.get('time')?.toString();
+
+					const dentistConflict = state.appointments.find(a =>
+						a.dentistId === dentistId && a.date === date && a.time === time && a.status !== 'Cancelado'
+					);
+
+					if (dentistConflict) {
+						showMessage('error', 'Conflito de agenda: este dentista já possui atendimento neste horário.');
+						return;
+					}
+
+					const patientConflict = state.appointments.find(a =>
+						a.patientId === patientId && a.date === date && a.time === time && a.status !== 'Cancelado'
+					);
+
+					if (patientConflict) {
+						showMessage('error', 'Conflito de agenda: este paciente já possui atendimento neste horário.');
+						return;
+					}
+
+					state.appointments.push({
+						id: uid('app'),
+						patientId,
+						dentistId,
+						procedureId: data.get('procedureId')?.toString(),
+						date,
+						time,
+						status: 'Agendado'
+					});
+					saveState();
+					render();
+					showMessage('success', 'Agendamento salvo com sucesso.');
+				});
+			}
+
+			const formPayment = document.getElementById('formPayment');
+			if (formPayment) {
+				formPayment.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formPayment);
+					state.payments.push({
+						id: uid('pay'),
+						appointmentId: data.get('appointmentId')?.toString(),
+						method: data.get('method')?.toString(),
+						paymentType: data.get('paymentType')?.toString() || 'À vista',
+						installments: Number(data.get('installments') || 1),
+						value: Number(data.get('value') || 0),
+						paidAt: data.get('paidAt')?.toString(),
+						status: data.get('status')?.toString() || 'Pendente'
+					});
+					saveState();
+					render();
+					showMessage('success', 'Lançamento financeiro salvo com sucesso.');
+				});
+			}
+
+			const formRecord = document.getElementById('formRecord');
+			if (formRecord) {
+				formRecord.addEventListener('submit', e => {
+					e.preventDefault();
+					const data = new FormData(formRecord);
+					state.records.push({
+						id: uid('rec'),
+						patientId: data.get('patientId')?.toString(),
+						date: data.get('date')?.toString(),
+						history: data.get('history')?.toString().trim(),
+						evolution: data.get('evolution')?.toString().trim(),
+						attachments: data.get('attachments')?.toString().trim()
+					});
+					saveState();
+					render();
+					showMessage('success', 'Prontuário salvo com sucesso.');
+				});
+			}
+
+			document.getElementById('btnSeed').addEventListener('click', seedData);
+		}
+
+		function seedData() {
+			if (state.patients.length || state.dentists.length || state.procedures.length || state.appointments.length || state.payments.length || state.records.length || state.users.length) {
+				showMessage('error', 'Já existem dados cadastrados. Limpe o localStorage para recarregar o seed.');
+				return;
+			}
+
+			const p1 = { id: uid('pat'), name: 'Ana Souza', cpf: '123.456.789-00', phone: '(11) 98888-1111', address: 'Rua A, 100', allergies: 'Nenhuma', birthDate: '1992-03-18', notes: 'Sem alergias.' };
+			const p2 = { id: uid('pat'), name: 'Carlos Lima', cpf: '987.654.321-00', phone: '(11) 97777-2222', address: 'Rua B, 200', allergies: 'Dipirona', birthDate: '1988-09-02', notes: 'Alergia a dipirona.' };
+			const d1 = { id: uid('den'), name: 'Dra. Marina Rocha', cro: 'SP-12345', specialty: 'Ortodontia', phone: '(11) 96666-1111' };
+			const d2 = { id: uid('den'), name: 'Dr. Felipe Nunes', cro: 'SP-54321', specialty: 'Endodontia', phone: '(11) 95555-2222' };
+			const pr1 = { id: uid('proc'), name: 'Limpeza', price: 180, durationMin: 45, description: 'Profilaxia completa' };
+			const pr2 = { id: uid('proc'), name: 'Restauração', price: 320, durationMin: 60, description: 'Restauração em resina' };
+			const a1 = { id: uid('app'), patientId: p1.id, dentistId: d1.id, procedureId: pr1.id, date: '2026-03-10', time: '09:00', status: 'Agendado' };
+			const a2 = { id: uid('app'), patientId: p2.id, dentistId: d2.id, procedureId: pr2.id, date: '2026-03-10', time: '10:30', status: 'Concluído' };
+			const pay1 = { id: uid('pay'), appointmentId: a2.id, method: 'Pix', paymentType: 'À vista', installments: 1, value: 320, paidAt: '2026-03-10', status: 'Pago' };
+			const rec1 = { id: uid('rec'), patientId: p2.id, date: '2026-03-10', history: 'Dor em molar superior', evolution: 'Procedimento concluído sem intercorrências', attachments: 'https://exemplo.com/rx123' };
+			const u1 = { id: uid('usr'), name: 'Dr. Ricardo', role: 'Administrador', username: 'admin', password: '123456' };
+			const u2 = { id: uid('usr'), name: 'Marina Rocha', role: 'Dentista', username: 'dentista', password: '123456' };
+			const u3 = { id: uid('usr'), name: 'Paula Silva', role: 'Secretaria', username: 'secretaria', password: '123456' };
+
+			state = {
+				patients: [p1, p2],
+				dentists: [d1, d2],
+				procedures: [pr1, pr2],
+				appointments: [a1, a2],
+				payments: [pay1],
+				records: [rec1],
+				users: [u1, u2, u3],
+				session: { userId: null }
+			};
+
+			saveState();
+			render();
+			showMessage('success', 'Dados de exemplo carregados com sucesso.');
+		}
+
+		function ensureBaseUsers() {
+			if (state.users.length) return;
+			state.users = [
+				{ id: uid('usr'), name: 'Dr. Ricardo', role: 'Administrador', username: 'admin', password: '123456' },
+				{ id: uid('usr'), name: 'Marina Rocha', role: 'Dentista', username: 'dentista', password: '123456' },
+				{ id: uid('usr'), name: 'Paula Silva', role: 'Secretaria', username: 'secretaria', password: '123456' }
+			];
+			saveState();
+		}
+
+		function loginView() {
+			return `
+				<section class="card" style="max-width: 520px; margin: 24px auto;">
+					<h2>Acesso ao sistema</h2>
+					<p class="subtitle" style="margin-bottom: 12px;">Use um dos perfis: admin, dentista ou secretaria (senha: 123456).</p>
+					<form id="formLogin" class="grid">
+						<div class="field"><label>Usuário</label><input name="username" required></div>
+						<div class="field"><label>Senha</label><input type="password" name="password" required></div>
+						<div class="actions"><button class="primary" type="submit">Entrar</button></div>
+					</form>
+				</section>
+			`;
+		}
+
+		function updateHeaderBySession() {
+			const user = currentUser();
+			const userInfo = document.getElementById('userInfo');
+			const btnLogout = document.getElementById('btnLogout');
+			const subtitle = document.getElementById('subtitle');
+			if (user) {
+				userInfo.textContent = `${user.name} • ${user.role}`;
+				userInfo.classList.remove('hidden');
+				btnLogout.classList.remove('hidden');
+				subtitle.textContent = 'Sistema monolítico com controle de acesso por perfil.';
+			} else {
+				userInfo.classList.add('hidden');
+				btnLogout.classList.add('hidden');
+				subtitle.textContent = 'Faça login para acessar os módulos da clínica.';
+			}
+		}
+
+		function render() {
+			ensureBaseUsers();
+			updateHeaderBySession();
+			renderTabs();
+			const app = document.getElementById('app');
+			if (!currentUser()) {
+				app.innerHTML = loginView();
+				attachEvents();
+				return;
+			}
+
+			switch (activeTab) {
+				case 'patients':
+					app.innerHTML = patientsView();
+					break;
+				case 'dentists':
+					app.innerHTML = dentistsView();
+					break;
+				case 'procedures':
+					app.innerHTML = proceduresView();
+					break;
+				case 'appointments':
+					app.innerHTML = appointmentsView();
+					break;
+				case 'payments':
+					app.innerHTML = paymentsView();
+					break;
+				case 'records':
+					app.innerHTML = recordsView();
+					break;
+				default:
+					app.innerHTML = dashboardView();
+			}
+
+			attachEvents();
+		}
+
+		render();
+	</script>
+</body>
+</html>
+ 
